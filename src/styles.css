@@ -62,6 +62,15 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-aqua: var(--aqua);
+  --color-ice: var(--ice);
+  --color-burgundy: var(--burgundy);
+  --color-sun: var(--sun);
+  --color-lime: var(--lime);
+  --color-orange: var(--orange);
+  --color-berry: var(--berry);
+  --font-sans: "Noto Sans SC", system-ui, sans-serif;
+  --font-display: "Noto Serif SC", "Noto Sans SC", serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -73,39 +82,49 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 1rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.27 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.27 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.27 0 0);
+  --primary: oklch(0.56 0.1 207);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0.035 205);
+  --secondary-foreground: oklch(0.38 0.07 207);
+  --muted: oklch(0.97 0.035 205);
+  --muted-foreground: oklch(0.42 0.02 220);
+  --accent: oklch(0.88 0.17 95);
+  --accent-foreground: oklch(0.27 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.04 205);
+  --input: oklch(0.85 0.05 205);
+  --ring: oklch(0.56 0.1 207);
+  --aqua: oklch(0.75 0.13 205);
+  --ice: oklch(0.97 0.035 205);
+  --burgundy: oklch(0.32 0.11 20);
+  --sun: oklch(0.88 0.17 95);
+  --lime: oklch(0.83 0.18 128);
+  --orange: oklch(0.77 0.16 58);
+  --berry: oklch(0.67 0.18 10);
+  --gradient-hero: linear-gradient(140deg, oklch(0.97 0.035 205) 0%, oklch(0.9 0.08 205) 45%, oklch(0.75 0.13 205) 100%);
+  --gradient-sun: linear-gradient(135deg, oklch(0.9 0.17 95), oklch(0.8 0.16 65));
+  --shadow-soft: 0 20px 50px -20px color-mix(in oklab, oklch(0.56 0.1 207) 40%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.27 0 0);
+  --sidebar-primary: oklch(0.56 0.1 207);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.97 0.035 205);
+  --sidebar-accent-foreground: oklch(0.27 0 0);
+  --sidebar-border: oklch(0.9 0.04 205);
+  --sidebar-ring: oklch(0.56 0.1 207);
 }
 
 .dark {
@@ -154,3 +173,15 @@
     color: var(--color-foreground);
   }
 }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); font-size: 18px; line-height: 1.7; }
+  @media (min-width: 768px) { body { font-size: 19px; } }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+}
+@utility bg-hero { background: var(--gradient-hero); }
+@utility bg-sun { background: var(--gradient-sun); }
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility container-page { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 1.25rem; }
