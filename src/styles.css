@@ -109,7 +109,12 @@
   --lime: oklch(0.83 0.18 128);
   --orange: oklch(0.77 0.16 58);
   --berry: oklch(0.67 0.18 10);
-  --gradient-hero: linear-gradient(140deg, oklch(0.97 0.035 205) 0%, oklch(0.9 0.08 205) 45%, oklch(0.75 0.13 205) 100%);
+  --gradient-hero: linear-gradient(
+    140deg,
+    oklch(0.97 0.035 205) 0%,
+    oklch(0.9 0.08 205) 45%,
+    oklch(0.75 0.13 205) 100%
+  );
   --gradient-sun: linear-gradient(135deg, oklch(0.9 0.17 95), oklch(0.8 0.16 65));
   --shadow-soft: 0 20px 50px -20px color-mix(in oklab, oklch(0.56 0.1 207) 40%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -175,13 +180,45 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-sans); font-size: 18px; line-height: 1.7; }
-  @media (min-width: 768px) { body { font-size: 19px; } }
-  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  @media (min-width: 768px) {
+    body {
+      font-size: 19px;
+    }
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }
-@utility bg-hero { background: var(--gradient-hero); }
-@utility bg-sun { background: var(--gradient-sun); }
-@utility shadow-soft { box-shadow: var(--shadow-soft); }
-@utility container-page { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 1.25rem; }
+@utility bg-hero {
+  background: var(--gradient-hero);
+}
+@utility bg-sun {
+  background: var(--gradient-sun);
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}

@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+- Keep lead validation in a browser-safe module shared by form and server; server function imports must not drag privileged code into the client.
+- Lead delivery status belongs on the durable lead record and success depends only on its save; integrations remain pending until destinations and credentials are configured.
+- Load Meta only after separate marketing consent and deduplicate successful-lead events by saved lead ID; never send contact details in event parameters.
+- Exclude generated Cloud clients and route metadata from repository formatting checks; platform-owned files must not be edited manually.
+- Preserve the managed Cloudflare/Nitro preview integration in the Vite configuration; do not replace it with a Node-only server command.

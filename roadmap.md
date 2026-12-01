@@ -5,6 +5,6 @@
 - [ ] Validate email and package IDs; verify a saved synthetic lead.
 - [ ] Add delivery status and verify Sheets/notifications (waiting for connection and destination).
 - [ ] Add server bot verification (waiting for Turnstile keys).
-- [ ] Add shared submission limits (waiting for tradeoff approval).
+- [ ] Shared submission limits: leave pending, as requested.
 - [ ] Add consent-gated Pixel events (waiting for Pixel ID/Test Events access).
 - [ ] Check production preview setup, assets, lint, formatting, and tests.
