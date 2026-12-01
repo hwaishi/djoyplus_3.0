@@ -1,0 +1,2 @@
+ALTER TABLE public.lead_submissions ADD COLUMN IF NOT EXISTS sheet_status text NOT NULL DEFAULT 'pending_configuration', ADD COLUMN IF NOT EXISTS notification_status text NOT NULL DEFAULT 'pending_configuration', ADD COLUMN IF NOT EXISTS delivery_attempts integer NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS delivery_error text, ADD COLUMN IF NOT EXISTS delivery_attempted_at timestamptz;
+COMMENT ON COLUMN public.lead_submissions.delivery_error IS 'Non-sensitive failure code only; never store contact details or provider response bodies.';

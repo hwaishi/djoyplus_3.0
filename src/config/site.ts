@@ -2,7 +2,8 @@
 export const site = {
   brand: "D’ Joy Plus",
   company: "M-Plan Sdn. Bhd.", // confirm official legal name before publication
-  whatsappNumber: "601113305342",
+  whatsappNumber: "601113306342",
+  whatsappDisplay: "+6011 1330 6342",
   whatsappMessage: "您好，我想了解 D’ Joy Plus 的产品及配套资料。",
 };
 
@@ -28,6 +29,12 @@ export const pricing = {
 };
 
 export const savings = (p: PricingPackage) => Math.max(0, p.reference - p.price);
+
+// Public identifiers only. Tracking is disabled until a valid Pixel ID is supplied.
+export const integrations = {
+  metaPixelId: "",
+  turnstileSiteKey: "",
+};
 
 // Fill these with genuine, approved records; empty lists keep the sections hidden.
 export const reviews: { source: "Google" | "Facebook"; name: string; text: string; date: string; url: string }[] = [];

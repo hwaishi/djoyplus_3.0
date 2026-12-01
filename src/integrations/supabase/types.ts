@@ -18,29 +18,44 @@ export type Database = {
         Row: {
           consent: boolean
           created_at: string
+          delivery_attempted_at: string | null
+          delivery_attempts: number
+          delivery_error: string | null
           email: string | null
           id: string
           name: string
+          notification_status: string
           package_id: string | null
           phone: string
+          sheet_status: string
         }
         Insert: {
           consent?: boolean
           created_at?: string
+          delivery_attempted_at?: string | null
+          delivery_attempts?: number
+          delivery_error?: string | null
           email?: string | null
           id?: string
           name: string
+          notification_status?: string
           package_id?: string | null
           phone: string
+          sheet_status?: string
         }
         Update: {
           consent?: boolean
           created_at?: string
+          delivery_attempted_at?: string | null
+          delivery_attempts?: number
+          delivery_error?: string | null
           email?: string | null
           id?: string
           name?: string
+          notification_status?: string
           package_id?: string | null
           phone?: string
+          sheet_status?: string
         }
         Relationships: []
       }
