@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -11,10 +11,11 @@ import {
   pricing,
   savings,
   site,
-  reviews,
-  testimonialVideos,
   certificates,
   usageVideoUrl,
+  preparationSteps,
+  salesPolicies,
+  whatsappLink,
 } from "@/config/site";
 import hero from "@/assets/djoy-hero.jpg.asset.json";
 import boxAngle from "@/assets/box-angle.jpg.asset.json";
@@ -32,11 +33,18 @@ import painI from "@/assets/pain-indigestion.webp";
 import pXiao from "@/assets/panel-xiao.webp";
 import pPai from "@/assets/panel-pai.webp";
 import pYang from "@/assets/panel-yang.webp";
-import morning640 from "@/assets/djoy-morning-640.webp";
-import morning960 from "@/assets/djoy-morning-960.webp";
-import morning1440 from "@/assets/djoy-morning-1440.webp";
 import { Button } from "@/components/ui/button";
 import { TrackingConsent } from "@/components/landing/TrackingConsent";
+import { AnimatedHero } from "@/components/landing/AnimatedHero";
+import { FloatingWhatsApp } from "@/components/landing/FloatingWhatsApp";
+import { CustomerStories } from "@/components/landing/CustomerStories";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -94,19 +102,6 @@ function SectionHead({ kicker, title, sub }: { kicker?: string; title: string; s
 
 function Index() {
   const [pkg, setPkg] = useState("");
-  const [showSticky, setShowSticky] = useState(false);
-  useEffect(() => {
-    const onScroll = () => {
-      const form = document.getElementById("consult")?.getBoundingClientRect();
-      const footer = document.getElementById("footer")?.getBoundingClientRect();
-      const inForm = form ? form.top < window.innerHeight && form.bottom > 0 : false;
-      const inFooter = footer ? footer.top < window.innerHeight : false;
-      setShowSticky(window.scrollY > window.innerHeight * 0.9 && !inForm && !inFooter);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const choose = (id: string) => {
     setPkg(id);
@@ -114,22 +109,22 @@ function Index() {
   };
 
   return (
-    <main className="overflow-x-hidden">
+    <main className="landing-page overflow-x-hidden">
       {/* 01 HERO */}
-      <section className="bg-hero relative">
-        <div className="container-page grid items-center gap-6 py-8 md:grid-cols-2 md:py-12">
-          <div className="text-center md:text-left">
-            <p className="text-sm font-bold tracking-widest text-primary">
+      <AnimatedHero>
+        <div className="container-page relative py-8 md:min-h-[660px] md:py-12">
+          <div className="text-center md:max-w-[46%] md:text-left">
+            <p className="text-sm font-bold text-primary">
               FORMULATED IN FRANCE · 法国配方（沿用包装标示）
             </p>
-            <h1 className="font-display mt-4 text-[34px] font-black leading-tight text-foreground sm:text-5xl lg:text-6xl">
+            <h1 className="font-display mt-4 text-[34px] font-black leading-tight text-foreground sm:text-5xl lg:text-5xl">
               排得顺畅 · <br className="hidden sm:block" />
               吃得开心 · <br className="hidden sm:block" />
               活得自在
             </h1>
             <p className="mt-5 text-lg sm:text-xl">便秘 · 胃胀 · 消化不良 — 从日常肠道保养开始。</p>
             <p className="mt-6 text-2xl font-bold text-burgundy">D’ Joy Plus 高纤维酵素</p>
-            <p className="mt-1 text-xl font-black tracking-[0.3em]">
+            <p className="mt-1 text-xl font-black">
               <span className="text-orange">消</span> · <span className="text-primary">排</span> ·{" "}
               <span className="text-lime">养</span>
             </p>
@@ -140,21 +135,8 @@ function Index() {
               <PrimaryCta>免费咨询 · 了解 D’ Joy Plus</PrimaryCta>
             </div>
           </div>
-          <div>
-            <img
-              src={morning960}
-              srcSet={`${morning640} 640w, ${morning960} 960w, ${morning1440} 1440w`}
-              sizes="(min-width: 1200px) 570px, (min-width: 768px) 48vw, calc(100vw - 40px)"
-              alt="一位华裔女士在餐桌旁饮用 D’ Joy Plus，桌上摆放产品盒与条装。"
-              width={1440}
-              height={1200}
-              fetchPriority="high"
-              loading="eager"
-              className="mx-auto aspect-[6/5] w-full rounded-2xl object-contain shadow-soft"
-            />
-          </div>
         </div>
-      </section>
+      </AnimatedHero>
 
       {/* 02 LIFESTYLE */}
       <section className="py-16 md:py-24">
@@ -349,7 +331,7 @@ function Index() {
                   "border-lime",
                 ],
               ].map(([n, s, d, b], i) => (
-                <li key={n} className={`rounded-3xl border-l-8 bg-card p-6 shadow-soft ${b}`}>
+                <li key={n} className={`border-l-8 p-6 ${b}`}>
                   <p className="text-sm font-bold text-muted-foreground">0{i + 1}</p>
                   <h3 className="text-2xl font-black">{n}</h3>
                   <p className="font-bold text-primary">{s}</p>
@@ -395,8 +377,25 @@ function Index() {
             <SectionHead title="专业品质，安心选择" sub={site.company} />
             <div className="grid gap-5 sm:grid-cols-3">
               {certificates.map((c) => (
-                <figure key={c.title} className="rounded-3xl bg-card p-4">
-                  <img src={c.image} alt={c.title} loading="lazy" />
+                <figure key={c.title} className="rounded-lg bg-card p-4">
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        className="h-auto w-full p-0"
+                        aria-label={`放大 ${c.title}`}
+                      >
+                        <img src={c.image} alt={c.title} loading="lazy" />
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-h-[90vh] max-w-4xl overflow-auto">
+                      <DialogTitle>{c.title}</DialogTitle>
+                      <DialogDescription>
+                        {c.holder} · {c.validity}
+                      </DialogDescription>
+                      <img src={c.image} alt={c.title} className="w-full object-contain" />
+                    </DialogContent>
+                  </Dialog>
                   <figcaption className="mt-2 font-bold">
                     {c.title}
                     <span className="block text-sm font-normal text-muted-foreground">
@@ -409,53 +408,7 @@ function Index() {
           </div>
         </section>
       )}
-      {reviews.length > 0 && (
-        <section className="py-16">
-          <div className="container-page">
-            <SectionHead title="听听真实顾客的分享" />
-            <div className="grid gap-5 md:grid-cols-2">
-              {reviews.map((r) => (
-                <a
-                  key={r.url}
-                  href={r.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-3xl bg-card p-6 shadow-soft"
-                >
-                  <p className="text-sm font-bold text-primary">{r.source}</p>
-                  <p className="mt-2">{r.text}</p>
-                  <p className="mt-3 text-sm text-muted-foreground">
-                    {r.name} · {r.date}
-                  </p>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-      {testimonialVideos.length > 0 && (
-        <section className="bg-ice py-16">
-          <div className="container-page">
-            <SectionHead title="真实体验，真实分享" sub="个别使用体验因人而异。" />
-            <div className="grid gap-5 md:grid-cols-3">
-              {testimonialVideos.map((v) => (
-                <figure key={v.src}>
-                  <video
-                    controls
-                    preload="none"
-                    poster={v.poster}
-                    src={v.src}
-                    className="w-full rounded-3xl"
-                  />
-                  <figcaption className="mt-2 font-bold">
-                    {v.category} · {v.title}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <CustomerStories />
 
       {/* 10 USAGE */}
       <section className="bg-ice py-16 md:py-24">
@@ -464,6 +417,7 @@ function Index() {
           {usageVideoUrl && (
             <video
               controls
+              playsInline
               preload="none"
               src={usageVideoUrl}
               className="mx-auto mb-10 w-full max-w-3xl rounded-3xl"
@@ -471,9 +425,9 @@ function Index() {
           )}
           <div className="grid gap-5 md:grid-cols-3">
             {[
-              [sachetClose.url, "撕开条装"],
-              [sachetPair.url, "按产品说明加入适量水"],
-              [boxSide.url, "搅拌均匀后饮用"],
+              [sachetClose.url, preparationSteps[0]],
+              [sachetPair.url, preparationSteps[1]],
+              [boxSide.url, preparationSteps[2]],
             ].map(([img, t], i) => (
               <div key={t} className="overflow-hidden rounded-3xl bg-card shadow-soft">
                 <img
@@ -602,9 +556,21 @@ function Index() {
       <footer id="footer" className="bg-foreground py-12 text-background">
         <div className="container-page space-y-3 text-base">
           <p className="text-xl font-bold">
-            {site.brand} · {site.company}
+            {site.brand}
+            {site.companyVerified ? ` · ${site.company}` : ""}
           </p>
-          <p>WhatsApp：{site.whatsappDisplay}</p>
+          <p>
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              WhatsApp：{site.whatsappDisplay}
+            </a>
+          </p>
+          {salesPolicies.terms && <p>条款：{salesPolicies.terms}</p>}
+          {salesPolicies.deliveryRefund && <p>配送与退款：{salesPolicies.deliveryRefund}</p>}
           <p className="opacity-80">
             隐私说明：您提交的姓名与联系方式仅用于客服联系及产品咨询，不会出售给第三方。
           </p>
@@ -612,24 +578,13 @@ function Index() {
             免责声明：本产品为食品冲调饮品，不能替代医疗诊断或治疗。个别体验因人而异。
           </p>
           <p className="opacity-60">
-            © {new Date().getFullYear()} {site.company}
+            © {new Date().getFullYear()} {site.companyVerified ? site.company : site.brand}
           </p>
         </div>
       </footer>
       <TrackingConsent />
 
-      {/* Mobile sticky CTA */}
-      <div
-        className={`fixed inset-x-0 bottom-0 z-50 p-3 transition md:hidden ${showSticky ? "translate-y-0" : "pointer-events-none translate-y-full"}`}
-      >
-        <Button
-          type="button"
-          onClick={scrollToForm}
-          className="bg-sun min-h-14 w-full rounded-full text-lg font-black text-accent-foreground shadow-soft"
-        >
-          免费咨询 · 联系中文客服
-        </Button>
-      </div>
+      <FloatingWhatsApp />
     </main>
   );
 }

@@ -4,7 +4,8 @@ export const site = {
   company: "M-Plan Sdn. Bhd.", // confirm official legal name before publication
   whatsappNumber: "601113306342",
   whatsappDisplay: "+6011 1330 6342",
-  whatsappMessage: "您好，我想了解 D’ Joy Plus 的产品及配套资料。",
+  whatsappMessage: "我有兴趣了解更多D' Joy Plus肠胃呵护宝",
+  companyVerified: false,
 };
 
 export type PricingPackage = {
@@ -19,6 +20,12 @@ export type PricingPackage = {
 
 export const pricing = {
   enabled: true, // confirmed by owner 2026-11-27
+  timezone: "Asia/Kuala_Lumpur",
+  validFrom: "",
+  validUntil: "",
+  gifts: [] as string[],
+  delivery: "",
+  codAvailability: "",
   packages: [
     { id: "1-box", label: "1 盒", boxes: 1, price: 168, reference: 168 },
     {
@@ -44,19 +51,76 @@ export const integrations = {
   turnstileSiteKey: "",
 };
 
-// Fill these with genuine, approved records; empty lists keep the sections hidden.
-export const reviews: {
-  source: "Google" | "Facebook";
-  name: string;
-  text: string;
-  date: string;
-  url: string;
-}[] = [];
-export const testimonialVideos: { title: string; category: string; poster: string; src: string }[] =
-  [];
+// Empty factual fields are intentional; only approved, consented records can be public.
+export type ReviewSlot = {
+  id: string;
+  displayName: string;
+  age: number | null;
+  gender: string;
+  originalQuote: string;
+  approvedChineseQuote: string;
+  sourcePlatform: "Google" | "Facebook" | "";
+  sourceUrl: string;
+  actualRating: number | null;
+  reviewDate: string;
+  consentVerified: boolean;
+  published: boolean;
+};
+export const reviews: ReviewSlot[] = Array.from({ length: 6 }, (_, i) => ({
+  id: `review-0${i + 1}`,
+  displayName: "",
+  age: null,
+  gender: "",
+  originalQuote: "",
+  approvedChineseQuote: "",
+  sourcePlatform: "",
+  sourceUrl: "",
+  actualRating: null,
+  reviewDate: "",
+  consentVerified: false,
+  published: false,
+}));
+export type TestimonialSlot = {
+  id: string;
+  title: string;
+  videoSrc: string;
+  posterSrc: string;
+  captionSrc: string;
+  consentVerified: boolean;
+  published: boolean;
+};
+export const testimonialVideos: TestimonialSlot[] = Array.from({ length: 4 }, (_, i) => ({
+  id: `testimonial-0${i + 1}`,
+  title: "",
+  videoSrc: "",
+  posterSrc: "",
+  captionSrc: "",
+  consentVerified: false,
+  published: false,
+}));
+export const isApprovedReview = (r: ReviewSlot) =>
+  Boolean(
+    r.published &&
+    r.consentVerified &&
+    r.displayName &&
+    r.originalQuote &&
+    r.approvedChineseQuote &&
+    r.sourcePlatform &&
+    /^https:\/\//.test(r.sourceUrl) &&
+    r.reviewDate,
+  );
+export const isApprovedVideo = (v: TestimonialSlot) =>
+  Boolean(v.published && v.consentVerified && v.title && v.videoSrc && v.posterSrc && v.captionSrc);
+export const heroDrinkColourVerified = false;
 export const certificates: { title: string; holder: string; validity: string; image: string }[] =
   [];
 export const usageVideoUrl: string | null = null;
+export const preparationSteps = [
+  "撕开条装",
+  "按产品说明加入适量水",
+  "搅拌均匀后饮用（以官方说明为准）",
+];
+export const salesPolicies = { terms: "", deliveryRefund: "" };
 
 export const whatsappLink = (packageLabel?: string) => {
   const msg = packageLabel

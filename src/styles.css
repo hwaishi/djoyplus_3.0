@@ -69,6 +69,8 @@
   --color-lime: var(--lime);
   --color-orange: var(--orange);
   --color-berry: var(--berry);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --font-sans: "Noto Sans SC", system-ui, sans-serif;
   --font-display: "Noto Serif SC", "Noto Sans SC", serif;
   --color-sidebar: var(--sidebar);
@@ -109,6 +111,15 @@
   --lime: oklch(0.83 0.18 128);
   --orange: oklch(0.77 0.16 58);
   --berry: oklch(0.67 0.18 10);
+  --whatsapp: oklch(0.76 0.2 149);
+  --whatsapp-foreground: oklch(1 0 0);
+  --hero-scrim: linear-gradient(
+    90deg,
+    var(--ice) 0%,
+    var(--ice) 32%,
+    color-mix(in oklab, var(--ice) 92%, transparent) 42%,
+    transparent 68%
+  );
   --gradient-hero: linear-gradient(
     140deg,
     oklch(0.97 0.035 205) 0%,
@@ -133,6 +144,8 @@
 }
 
 .dark {
+  --whatsapp: oklch(0.76 0.2 149);
+  --whatsapp-foreground: oklch(1 0 0);
   color-scheme: dark;
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
@@ -221,4 +234,65 @@
   max-width: 1200px;
   margin-inline: auto;
   padding-inline: 1.25rem;
+}
+
+.floating-whatsapp {
+  position: fixed;
+  z-index: 40;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+/* Reserve a contact rail so the fixed anchor never covers controls or copy. */
+.landing-page .container-page {
+  padding-right: 5.5rem;
+}
+.hero-scene {
+  position: relative;
+  overflow: hidden;
+  background: var(--ice);
+}
+.hero-photo {
+  position: relative;
+  aspect-ratio: 6 / 5;
+}
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-photo .hero-drift {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 48% 0);
+  animation: hero-drift 7s ease-in-out infinite alternate;
+}
+.hero-scene[data-paused="true"] .hero-drift {
+  animation-play-state: paused;
+}
+@keyframes hero-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(4px, -4px) scale(1.012);
+  }
+}
+@media (min-width: 768px) {
+  .hero-photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 66%;
+    height: 100%;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-scrim);
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift {
+    animation: none !important;
+  }
 }

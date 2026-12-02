@@ -53,7 +53,12 @@ describe("WhatsApp contact", () => {
   });
   it("includes the selected package in the Mandarin message", () => {
     expect(new URL(whatsappLink("2 盒")).searchParams.get("text")).toBe(
-      "您好，我想了解 D’ Joy Plus 的产品及配套资料。（我想选：2 盒）",
+      "我有兴趣了解更多D' Joy Plus肠胃呵护宝（我想选：2 盒）",
+    );
+  });
+  it("uses the exact general inquiry message", () => {
+    expect(new URL(whatsappLink()).searchParams.get("text")).toBe(
+      "我有兴趣了解更多D' Joy Plus肠胃呵护宝",
     );
   });
 });

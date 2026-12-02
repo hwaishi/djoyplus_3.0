@@ -36,3 +36,6 @@ use the editor.
 - Load Meta only after separate marketing consent and deduplicate successful-lead events by saved lead ID; never send contact details in event parameters.
 - Exclude generated Cloud clients and route metadata from repository formatting checks; platform-owned files must not be edited manually.
 - Preserve the managed Cloudflare/Nitro preview integration in the Vite configuration; do not replace it with a Node-only server command.
+- Keep customer records in typed central configuration with explicit publication and consent gates; development slots must never appear in production.
+- Animate only the upper lifestyle-photo layer while leaving packaging static, with reduced-motion and visibility gates; this preserves readable labels without video downloads.
+- Reserve a right-side contact rail for the global WhatsApp anchor so it cannot cover page controls.
